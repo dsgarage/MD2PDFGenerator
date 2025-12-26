@@ -76,12 +76,50 @@ date: "2025-12-26"
 
 ```
 Blog/
-├── README.md          # このファイル
-├── _template.md       # 記事テンプレート
-├── style.css          # PDFスタイル
-├── build-pdf.sh       # ビルドスクリプト
-├── .gitignore         # 記事とPDFを除外
-└── images/            # 画像フォルダ
+├── README.md           # このファイル
+├── _template.md        # 記事テンプレート
+├── style.css           # PDFスタイル
+├── build-pdf.sh        # PDF生成スクリプト
+├── build-diagram.sh    # 図生成スクリプト
+├── .gitignore          # 記事とPDFを除外
+└── images/
+    └── _style.dot      # Graphviz共通スタイル
+```
+
+## 図の作成（Graphviz）
+
+### 1. DOTファイルを作成
+
+`images/` に `.dot` ファイルを作成：
+
+```dot
+digraph MyDiagram {
+    // _style.dot のスタイルをコピー or 参照
+    graph [rankdir=LR bgcolor="white" fontname="Helvetica" fontsize=12]
+    node [fontname="Helvetica" fontsize=11 style="filled,rounded" shape=box]
+    edge [fontname="Helvetica" fontsize=10]
+
+    // カラーパレット
+    // Primary (青): #2563eb, Light: #dbeafe, BG: #eff6ff
+    // Danger (赤): #dc2626, Light: #fecaca, BG: #fef2f2
+    // Warning (黄): #d97706, Fill: #fbbf24
+
+    A [label="ノードA" fillcolor="#dbeafe" color="#2563eb"]
+    B [label="ノードB" fillcolor="#fecaca" color="#dc2626"]
+    A -> B [label="関係"]
+}
+```
+
+### 2. PNGに変換
+
+```bash
+./build-diagram.sh images/my_diagram.dot
+```
+
+### 3. Markdownで参照
+
+```markdown
+![図の説明](./images/my_diagram.png)
 ```
 
 ## カスタマイズ

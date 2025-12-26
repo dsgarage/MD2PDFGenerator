@@ -1,0 +1,36 @@
+// Graphviz共通スタイル定義
+// 使い方: 各.dotファイルの先頭で #include "_style.dot"
+// または手動でコピー
+
+// グラフ全体設定
+graph [
+    rankdir=LR
+    bgcolor="white"
+    fontname="Helvetica"
+    fontsize=12
+    pad=0.5
+    nodesep=0.5
+    ranksep=1.0
+]
+
+// ノード共通設定
+node [
+    fontname="Helvetica"
+    fontsize=11
+    style="filled,rounded"
+    shape=box
+    penwidth=1.5
+]
+
+// エッジ共通設定
+edge [
+    fontname="Helvetica"
+    fontsize=10
+    penwidth=1.5
+]
+
+// === カラーパレット ===
+// Primary (青): #2563eb, Light: #dbeafe, BG: #eff6ff
+// Danger (赤): #dc2626, Light: #fecaca, BG: #fef2f2
+// Warning (黄): #d97706, Fill: #fbbf24
+// Gray: #9ca3af

@@ -7,6 +7,11 @@
 *.pdf
 *.html
 
+# Diagrams (except template)
+images/*.dot
+images/*.png
+!images/_style.dot
+
 # macOS
 .DS_Store
 
