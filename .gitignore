@@ -1,0 +1,14 @@
+# Blog articles (personal content)
+*.md
+!_template.md
+!README.md
+
+# Generated files
+*.pdf
+*.html
+
+# macOS
+.DS_Store
+
+# Temp files
+*_temp.*
